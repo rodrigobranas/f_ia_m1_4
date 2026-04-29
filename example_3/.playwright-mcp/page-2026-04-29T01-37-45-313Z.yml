@@ -1,0 +1,14 @@
+- generic [ref=e4]:
+  - banner [ref=e5]:
+    - heading "Painel de Clima" [level=1] [ref=e6]
+    - paragraph [ref=e7]: Pesquise uma cidade para ver o clima atual e a previsao dos proximos 7 dias.
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - img
+      - textbox "Cidade" [active] [ref=e10]:
+        - /placeholder: Digite uma cidade...
+    - button "Buscar" [disabled]
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - img [ref=e13]
+      - paragraph [ref=e19]: Comece pesquisando uma cidade para ver as condicoes atuais.
