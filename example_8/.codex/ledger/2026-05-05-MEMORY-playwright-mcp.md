@@ -1,0 +1,19 @@
+- Goal (incl. success criteria): Ajustar `.codex/config.toml` para que o MCP client `playwright` inicie sem `No such file or directory (os error 2)`.
+- Constraints/Assumptions:
+  - Nao usar `git restore`, `git checkout`, `git reset`, `git clean`, `git rm`.
+  - Alteracao deve ficar restrita a `.codex/config.toml` e ledger da sessao.
+  - O erro indica que o client tentou executar um caminho inexistente; provavel causa: `command` com argumentos embutidos em uma string unica.
+- Key decisions:
+  - Usar `command = "npx"` e `args = ["-y", "@playwright/mcp@latest", "--browser=chrome"]`.
+- State: In progress.
+- Done:
+  - Inspecionado `.codex/config.toml`.
+  - Confirmado que `npx` existe no ambiente.
+  - Lido ledger existente de outra tarefa para awareness.
+- Now: Editar `.codex/config.toml`.
+- Next: Validar sintaxe TOML e viabilidade do comando.
+- Open questions (UNCONFIRMED if needed):
+  - Nenhuma.
+- Working set (files/ids/commands):
+  - `.codex/config.toml`
+  - `.codex/ledger/2026-05-05-MEMORY-playwright-mcp.md`

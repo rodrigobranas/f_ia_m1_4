@@ -1,0 +1,7 @@
+[mcp_servers.playwright]
+type = "local"
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--browser=chrome"]
+
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"

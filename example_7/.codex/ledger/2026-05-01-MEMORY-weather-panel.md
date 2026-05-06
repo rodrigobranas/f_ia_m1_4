@@ -1,0 +1,41 @@
+- Goal (incl. success criteria):
+  - Implement `prompt.md`: weather panel with city search, backend `/weather?city=...`, Open-Meteo integration, current weather details, 7-day forecast, responsive dynamic UI, loading/error/empty states.
+- Constraints/Assumptions:
+  - Follow AGENTS.md: no destructive git commands; do not touch unrelated files; tests must protect correctness.
+  - Use `design-taste-frontend` baseline: DESIGN_VARIANCE 8, MOTION_INTENSITY 6, VISUAL_DENSITY 4.
+  - Backend has now been explicitly audited/refactored against `code-standards-en`.
+  - Frontend is Vite React + TypeScript + Tailwind v3.
+  - Backend is Express + TypeScript; native `fetch` available through Node runtime.
+  - Frontend must call only backend, never Open-Meteo directly.
+- Key decisions:
+  - Add `@phosphor-icons/react` for skill-compliant icons.
+  - Add `framer-motion` for magnetic/micro-interactions required by the skill.
+  - Keep backend modular within current small app unless repo structure demands more files.
+- State:
+  - Implementation complete; local backend and frontend dev servers are running.
+- Done:
+  - Read `prompt.md`, root `AGENTS.md`, design skill, frontend/backend package files and main source files.
+  - Installed frontend `@phosphor-icons/react` and `framer-motion`.
+  - Installed backend dependencies locally so `tsc` is available.
+  - Implemented Express `GET /weather?city=...` with Open-Meteo geocoding and forecast integration.
+  - Implemented weather dashboard UI with city search, dynamic background, current metrics, forecast bars, loading/empty/error states.
+  - Verified frontend build, backend build, backend real Open-Meteo smoke test, 400/404 error paths, and Vite server response.
+  - Read `code-standards-en` after user correction and refactored backend constants/functions/messages accordingly.
+  - Rebuilt backend/frontend and revalidated real `/weather?city=Curitiba`, 400, and 404 responses after refactor.
+- Now:
+  - Ready to report results.
+- Next:
+  - User can test at `http://127.0.0.1:5173/` with backend at `http://localhost:3000`.
+- Open questions (UNCONFIRMED if needed):
+  - None.
+- Working set (files/ids/commands):
+  - `backend/src/index.ts`
+  - `frontend/src/App.tsx`
+  - `frontend/src/index.css`
+  - `frontend/src/features/weather/api.ts`
+  - `frontend/src/features/weather/types.ts`
+  - `frontend/src/features/weather/weather-ui.tsx`
+  - `frontend/package.json`
+  - `frontend/package-lock.json`
+  - `backend/package-lock.json`
+  - Backend session id 19848, frontend session id 25556.

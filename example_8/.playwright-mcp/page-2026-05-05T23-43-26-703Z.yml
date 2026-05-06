@@ -1,0 +1,15 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Clima atual
+      - heading "Consulte as condições de uma cidade em tempo real." [level=1] [ref=e7]
+      - paragraph [ref=e8]: Digite uma cidade para ver temperatura, sensação térmica, umidade e vento usando dados da Open-Meteo.
+    - generic [ref=e9]:
+      - generic [ref=e10]: Cidade
+      - generic [ref=e11]:
+        - img
+        - searchbox "Cidade" [ref=e12]: A
+      - button "Buscar clima" [active] [ref=e13] [cursor=pointer]:
+        - img
+        - text: Buscar clima
+    - generic [ref=e55]: Digite pelo menos 2 caracteres.

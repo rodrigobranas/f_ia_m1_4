@@ -1,0 +1,41 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Clima atual
+      - heading "Consulte as condições de uma cidade em tempo real." [level=1] [ref=e7]
+      - paragraph [ref=e8]: Digite uma cidade para ver temperatura, sensação térmica, umidade e vento usando dados da Open-Meteo.
+    - generic [ref=e9]:
+      - generic [ref=e10]: Cidade
+      - generic [ref=e11]:
+        - img
+        - searchbox "Cidade" [ref=e12]: Curitiba
+      - button "Buscar clima" [ref=e13] [cursor=pointer]:
+        - img
+        - text: Buscar clima
+    - generic [ref=e15]:
+      - article [ref=e16]:
+        - generic [ref=e17]:
+          - generic [ref=e18]:
+            - generic [ref=e19]:
+              - img [ref=e20]
+              - generic [ref=e23]: Curitiba, Paraná, Brasil
+            - paragraph [ref=e24]: 19°C
+            - paragraph [ref=e25]: Céu limpo
+          - img [ref=e27]
+        - paragraph [ref=e32]: Atualizado em 05/05/2026, 20:45 no fuso America/Sao_Paulo.
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]:
+            - img [ref=e36]
+            - generic [ref=e38]: Sensação
+          - paragraph [ref=e39]: 21°C
+        - generic [ref=e40]:
+          - generic [ref=e41]:
+            - img [ref=e42]
+            - generic [ref=e45]: Umidade
+          - paragraph [ref=e46]: 89%
+        - generic [ref=e47]:
+          - generic [ref=e48]:
+            - img [ref=e49]
+            - generic [ref=e53]: Vento
+          - paragraph [ref=e54]: 6.7 km/h

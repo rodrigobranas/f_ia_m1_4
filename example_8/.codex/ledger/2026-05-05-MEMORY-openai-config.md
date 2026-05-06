@@ -1,0 +1,17 @@
+- Goal (incl. success criteria): Ajustar .codex/config.toml para habilitar OpenAI Developer Docs MCP conforme skill openai-docs.
+- Constraints/Assumptions:
+  - Não usar git restore/checkout/reset/clean/rm.
+  - Alteração deve ficar restrita ao config relacionado à solicitação.
+  - Endpoint oficial informado pela skill: https://developers.openai.com/mcp.
+- Key decisions:
+  - Adicionar mcp_servers.openaiDeveloperDocs ao .codex/config.toml.
+- State: In progress.
+- Done:
+  - Lida skill openai-docs.
+  - Inspecionado .codex/config.toml atual; só contém Playwright MCP.
+- Now: Editar .codex/config.toml.
+- Next: Validar TOML e relatar alteração.
+- Open questions (UNCONFIRMED if needed):
+  - Nenhuma.
+- Working set (files/ids/commands):
+  - .codex/config.toml

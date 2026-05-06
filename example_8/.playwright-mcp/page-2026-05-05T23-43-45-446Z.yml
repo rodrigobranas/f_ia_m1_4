@@ -1,0 +1,41 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: Clima atual
+      - heading "Consulte as condições de uma cidade em tempo real." [level=1] [ref=e7]
+      - paragraph [ref=e8]: Digite uma cidade para ver temperatura, sensação térmica, umidade e vento usando dados da Open-Meteo.
+    - generic [ref=e9]:
+      - generic [ref=e10]: Cidade
+      - generic [ref=e11]:
+        - img
+        - searchbox "Cidade" [ref=e12]: Rio de Janeiro
+      - button "Buscar clima" [ref=e13] [cursor=pointer]:
+        - img
+        - text: Buscar clima
+    - generic [ref=e57]:
+      - article [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - img [ref=e62]
+              - generic [ref=e65]: Rio de Janeiro, Rio de Janeiro, Brasil
+            - paragraph [ref=e66]: 24°C
+            - paragraph [ref=e67]: Céu limpo
+          - img [ref=e69]
+        - paragraph [ref=e74]: Atualizado em 05/05/2026, 20:30 no fuso America/Sao_Paulo.
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - img [ref=e78]
+            - generic [ref=e80]: Sensação
+          - paragraph [ref=e81]: 27°C
+        - generic [ref=e82]:
+          - generic [ref=e83]:
+            - img [ref=e84]
+            - generic [ref=e87]: Umidade
+          - paragraph [ref=e88]: 79%
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - img [ref=e91]
+            - generic [ref=e95]: Vento
+          - paragraph [ref=e96]: 8.3 km/h
