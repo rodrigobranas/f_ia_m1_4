@@ -1,0 +1,94 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]: Buscar cidade
+        - generic [ref=e18]:
+          - generic [ref=e20]:
+            - img
+            - combobox "Buscar cidade" [active] [ref=e21]: Salvador, Bahia, Brasil
+          - button "Usar minha localização" [ref=e23] [cursor=pointer]:
+            - img [ref=e24]
+            - text: Usar minha localização
+      - paragraph [ref=e88]: Mostrando clima de Salvador, Bahia, Brasil.
+    - generic [ref=e89]:
+      - article "Clima atual em Salvador, Bahia, Brasil" [ref=e90]:
+        - generic [ref=e91]:
+          - paragraph [ref=e92]: Agora
+          - heading "Salvador" [level=2] [ref=e93]
+          - paragraph [ref=e94]: Bahia, Brasil
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - img "Predominantemente limpo" [ref=e97]
+            - generic [ref=e103]:
+              - paragraph [ref=e104]: 26°C
+              - paragraph [ref=e105]: Sensação térmica de 29°C
+          - generic [ref=e106]:
+            - paragraph [ref=e107]: Predominantemente limpo
+            - paragraph [ref=e108]:
+              - text: Atualizado em
+              - time [ref=e109]: 07 de mai., 20:45
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - img [ref=e112]
+            - generic [ref=e116]:
+              - term [ref=e117]: Vento
+              - definition [ref=e118]: 14 km/h
+          - generic [ref=e119]:
+            - img [ref=e120]
+            - generic [ref=e123]:
+              - term [ref=e124]: Umidade
+              - definition [ref=e125]: 73%
+      - region "Previsão para os próximos dias" [ref=e126]:
+        - heading "Próximos dias" [level=3] [ref=e127]
+        - list [ref=e128]:
+          - listitem [ref=e129]:
+            - time [ref=e130]: qui., 07 de mai.
+            - img "Chuvisco intenso" [ref=e131]
+            - paragraph [ref=e133]: Chuvisco intenso
+            - paragraph [ref=e134]: 29°C/23°C
+          - listitem [ref=e135]:
+            - time [ref=e136]: sex., 08 de mai.
+            - img "Chuvisco fraco" [ref=e137]
+            - paragraph [ref=e139]: Chuvisco fraco
+            - paragraph [ref=e140]: 29°C/25°C
+          - listitem [ref=e141]:
+            - time [ref=e142]: sáb., 09 de mai.
+            - img "Chuvisco moderado" [ref=e143]
+            - paragraph [ref=e145]: Chuvisco moderado
+            - paragraph [ref=e146]: 27°C/24°C
+          - listitem [ref=e147]:
+            - time [ref=e148]: dom., 10 de mai.
+            - img "Chuvisco fraco" [ref=e149]
+            - paragraph [ref=e151]: Chuvisco fraco
+            - paragraph [ref=e152]: 29°C/25°C
+          - listitem [ref=e153]:
+            - time [ref=e154]: seg., 11 de mai.
+            - img "Chuvisco fraco" [ref=e155]
+            - paragraph [ref=e157]: Chuvisco fraco
+            - paragraph [ref=e158]: 27°C/24°C
+          - listitem [ref=e159]:
+            - time [ref=e160]: ter., 12 de mai.
+            - img "Chuvisco fraco" [ref=e161]
+            - paragraph [ref=e163]: Chuvisco fraco
+            - paragraph [ref=e164]: 28°C/24°C
+          - listitem [ref=e165]:
+            - time [ref=e166]: qua., 13 de mai.
+            - img "Chuvisco fraco" [ref=e167]
+            - paragraph [ref=e169]: Chuvisco fraco
+            - paragraph [ref=e170]: 28°C/25°C
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.

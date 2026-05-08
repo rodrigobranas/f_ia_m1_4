@@ -1,0 +1,22 @@
+[
+  {
+    "id": 3448439,
+    "name": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brasil",
+    "countryCode": "BR",
+    "latitude": -23.5505,
+    "longitude": -46.6333,
+    "timezone": "America/Sao_Paulo"
+  },
+  {
+    "id": 3448433,
+    "name": "São Paulo de Olivença",
+    "region": "Amazonas",
+    "country": "Brasil",
+    "countryCode": "BR",
+    "latitude": -3.3719,
+    "longitude": -68.8722,
+    "timezone": "America/Manaus"
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "city": {
+    "id": 3448439,
+    "name": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brasil",
+    "countryCode": "BR",
+    "latitude": -23.5505,
+    "longitude": -46.6333,
+    "timezone": "America/Sao_Paulo"
+  },
+  "current": {
+    "observedAt": "2026-05-07T10:00",
+    "temperatureC": 22.5,
+    "feelsLikeC": 21.8,
+    "weatherCode": 1,
+    "description": "Predominantemente claro",
+    "icon": "partly-cloudy",
+    "windSpeedKmh": 12.4,
+    "humidityPercent": 65
+  },
+  "daily": [
+    {
+      "date": "2026-05-07",
+      "minTemperatureC": 16,
+      "maxTemperatureC": 25,
+      "weatherCode": 1,
+      "description": "Predominantemente claro",
+      "icon": "partly-cloudy"
+    },
+    {
+      "date": "2026-05-08",
+      "minTemperatureC": 17,
+      "maxTemperatureC": 26,
+      "weatherCode": 2,
+      "description": "Parcialmente nublado",
+      "icon": "partly-cloudy"
+    },
+    {
+      "date": "2026-05-09",
+      "minTemperatureC": 18,
+      "maxTemperatureC": 27,
+      "weatherCode": 3,
+      "description": "Nublado",
+      "icon": "cloudy"
+    },
+    {
+      "date": "2026-05-10",
+      "minTemperatureC": 19,
+      "maxTemperatureC": 28,
+      "weatherCode": 61,
+      "description": "Chuva fraca",
+      "icon": "rain"
+    },
+    {
+      "date": "2026-05-11",
+      "minTemperatureC": 15,
+      "maxTemperatureC": 22,
+      "weatherCode": 63,
+      "description": "Chuva moderada",
+      "icon": "rain"
+    },
+    {
+      "date": "2026-05-12",
+      "minTemperatureC": 14,
+      "maxTemperatureC": 21,
+      "weatherCode": 0,
+      "description": "Céu limpo",
+      "icon": "clear"
+    },
+    {
+      "date": "2026-05-13",
+      "minTemperatureC": 16,
+      "maxTemperatureC": 24,
+      "weatherCode": 0,
+      "description": "Céu limpo",
+      "icon": "clear"
+    }
+  ],
+  "attribution": {
+    "provider": "Open-Meteo",
+    "url": "https://open-meteo.com/"
+  }
+}

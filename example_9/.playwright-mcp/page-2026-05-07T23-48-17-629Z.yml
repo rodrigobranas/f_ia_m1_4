@@ -1,0 +1,38 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]: Buscar cidade
+        - generic [ref=e18]:
+          - generic [ref=e20]:
+            - img
+            - combobox "Buscar cidade" [ref=e21]
+          - button "Usar minha localização" [ref=e23] [cursor=pointer]:
+            - img [ref=e24]
+            - text: Usar minha localização
+      - alert [ref=e41]: Permissão de localização negada. Use a busca textual para continuar.
+    - generic [ref=e27]:
+      - img [ref=e28]
+      - generic [ref=e30]:
+        - heading "Comece buscando uma cidade" [level=2] [ref=e31]
+        - paragraph [ref=e32]:
+          - text: Digite o nome de uma cidade no campo acima ou use o botão
+          - generic [ref=e33]:
+            - img [ref=e34]
+            - text: Usar minha localização
+          - text: para ver o clima da sua região.
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.

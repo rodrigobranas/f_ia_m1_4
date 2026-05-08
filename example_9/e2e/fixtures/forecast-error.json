@@ -1,0 +1,5 @@
+{
+  "error": "provider_unavailable",
+  "message": "Não foi possível consultar o provedor de clima. Tente novamente em instantes.",
+  "details": { "providerStatus": 500 }
+}

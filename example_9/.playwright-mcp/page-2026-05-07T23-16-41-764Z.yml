@@ -1,0 +1,94 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]: Buscar cidade
+        - generic [ref=e18]:
+          - combobox [ref=e19]:
+            - generic [ref=e20]:
+              - img
+              - searchbox "Buscar cidade" [active] [ref=e21]: São Paulo, São Paulo, Brasil
+            - generic [ref=e22]: Nenhuma cidade encontrada.
+          - button "Usar minha localização" [ref=e23] [cursor=pointer]:
+            - img [ref=e24]
+            - text: Usar minha localização
+      - paragraph [ref=e57]: Mostrando clima de São Paulo, São Paulo, Brasil.
+    - generic [ref=e58]:
+      - article "Clima atual em São Paulo, São Paulo, Brasil" [ref=e59]:
+        - generic [ref=e60]:
+          - paragraph [ref=e61]: Agora
+          - heading "São Paulo" [level=2] [ref=e62]
+          - paragraph [ref=e63]: São Paulo, Brasil
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - img "Céu limpo" [ref=e66]
+            - generic [ref=e72]:
+              - paragraph [ref=e73]: 24°C
+              - paragraph [ref=e74]: Sensação térmica de 23°C
+          - generic [ref=e75]:
+            - paragraph [ref=e76]: Céu limpo
+            - paragraph [ref=e77]: Atualizado em 07 de mai., 20:15
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - img [ref=e80]
+            - generic [ref=e84]:
+              - term [ref=e85]: Vento
+              - definition [ref=e86]: 11 km/h
+          - generic [ref=e87]:
+            - img [ref=e88]
+            - generic [ref=e91]:
+              - term [ref=e92]: Umidade
+              - definition [ref=e93]: 50%
+      - region "Previsão para os próximos dias" [ref=e94]:
+        - heading "Próximos dias" [level=3] [ref=e95]
+        - list [ref=e96]:
+          - listitem [ref=e97]:
+            - paragraph [ref=e98]: qui., 07 de mai.
+            - img "Parcialmente nublado" [ref=e99]
+            - paragraph [ref=e104]: Parcialmente nublado
+            - paragraph [ref=e105]: 29°C/18°C
+          - listitem [ref=e106]:
+            - paragraph [ref=e107]: sex., 08 de mai.
+            - img "Nublado" [ref=e108]
+            - paragraph [ref=e110]: Nublado
+            - paragraph [ref=e111]: 28°C/21°C
+          - listitem [ref=e112]:
+            - paragraph [ref=e113]: sáb., 09 de mai.
+            - img "Nublado" [ref=e114]
+            - paragraph [ref=e116]: Nublado
+            - paragraph [ref=e117]: 28°C/22°C
+          - listitem [ref=e118]:
+            - paragraph [ref=e119]: dom., 10 de mai.
+            - img "Chuva moderada" [ref=e120]
+            - paragraph [ref=e122]: Chuva moderada
+            - paragraph [ref=e123]: 23°C/14°C
+          - listitem [ref=e124]:
+            - paragraph [ref=e125]: seg., 11 de mai.
+            - img "Chuvisco fraco" [ref=e126]
+            - paragraph [ref=e128]: Chuvisco fraco
+            - paragraph [ref=e129]: 19°C/12°C
+          - listitem [ref=e130]:
+            - paragraph [ref=e131]: ter., 12 de mai.
+            - img "Nublado" [ref=e132]
+            - paragraph [ref=e134]: Nublado
+            - paragraph [ref=e135]: 20°C/10°C
+          - listitem [ref=e136]:
+            - paragraph [ref=e137]: qua., 13 de mai.
+            - img "Nublado" [ref=e138]
+            - paragraph [ref=e140]: Nublado
+            - paragraph [ref=e141]: 25°C/10°C
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.

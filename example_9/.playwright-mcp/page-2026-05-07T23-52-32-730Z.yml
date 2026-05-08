@@ -1,0 +1,54 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e16]:
+      - generic [ref=e17]: Buscar cidade
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - img
+            - combobox "Buscar cidade" [expanded] [active] [ref=e21]: Salvador
+          - generic [ref=e22]: 5 sugestões disponíveis.
+          - listbox "Sugestões de cidades" [ref=e57]:
+            - option "Salvador Bahia, Brasil" [selected] [ref=e73] [cursor=pointer]:
+              - generic [ref=e74]: Salvador
+              - generic [ref=e75]: Bahia, Brasil
+            - option "El Salvador El Salvador" [ref=e76] [cursor=pointer]:
+              - generic [ref=e77]: El Salvador
+              - generic [ref=e78]: El Salvador
+            - option "Salvador Soccsksargen, Filipinas" [ref=e79] [cursor=pointer]:
+              - generic [ref=e80]: Salvador
+              - generic [ref=e81]: Soccsksargen, Filipinas
+            - option "San Salvador Visayas Ocidentais, Filipinas" [ref=e82] [cursor=pointer]:
+              - generic [ref=e83]: San Salvador
+              - generic [ref=e84]: Visayas Ocidentais, Filipinas
+            - option "El Salvador Durango, México" [ref=e85] [cursor=pointer]:
+              - generic [ref=e86]: El Salvador
+              - generic [ref=e87]: Durango, México
+        - button "Usar minha localização" [ref=e23] [cursor=pointer]:
+          - img [ref=e24]
+          - text: Usar minha localização
+    - generic [ref=e27]:
+      - img [ref=e28]
+      - generic [ref=e30]:
+        - heading "Comece buscando uma cidade" [level=2] [ref=e31]
+        - paragraph [ref=e32]:
+          - text: Digite o nome de uma cidade no campo acima ou use o botão
+          - generic [ref=e33]:
+            - img [ref=e34]
+            - text: Usar minha localização
+          - text: para ver o clima da sua região.
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.

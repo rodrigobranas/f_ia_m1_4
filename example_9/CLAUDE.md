@@ -26,3 +26,10 @@ Consulte o `SKILL.md` em `.agents/skills/<nome>/` antes de implementar ou revisa
 
 - Toda a UI que você trabalhar, você sempre tem que seguir o ./DESIGN.md completamente
 - Leia sempre o DESIGN.md antes de começar tanto planejamento quanto execução de tarefas de UI
+
+# Testes E2E (Playwright)
+
+- Configuração na raiz: `playwright.config.ts` sobe `backend` (`PORT=3001`) e `frontend` (`VITE_API_URL=http://localhost:3001`, porta `5174`) em paralelo via `webServer`.
+- Rodar localmente: `npm install` na raiz, `npx playwright install chromium`, `npm run test:e2e`. UI mode: `npm run test:e2e:ui`.
+- Specs em `e2e/`; fixtures em `e2e/fixtures/`; helpers em `e2e/support/mock-open-meteo.ts`.
+- Como o BFF chama Open-Meteo do lado servidor, o `page.route` intercepta os endpoints do backend (`/api/v1/cities/search` e `/api/v1/weather`) — nenhum teste contata Open-Meteo nem o backend real.

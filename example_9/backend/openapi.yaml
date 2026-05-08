@@ -1,0 +1,201 @@
+openapi: 3.0.3
+info:
+  title: Painel de Clima — BFF
+  version: 1.0.0
+  description: |
+    Backend-for-Frontend que consome a Open-Meteo (Geocoding e Forecast)
+    e expõe um contrato normalizado para o painel de clima.
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: Servidor disponível
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, timestamp]
+                properties:
+                  status: { type: string, example: healthy }
+                  timestamp: { type: string, format: date-time }
+  /api/v1/cities/search:
+    get:
+      summary: Autocomplete de cidades
+      description: |
+        Resolve um termo digitado pelo usuário em uma lista de cidades candidatas usando
+        a Open-Meteo Geocoding API.
+      parameters:
+        - in: query
+          name: q
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 64
+          description: Termo de busca; mínimo 2 caracteres efetivos (regra de negócio).
+        - in: query
+          name: limit
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 5
+      responses:
+        '200':
+          description: Lista de cidades correspondentes (até `limit` itens)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/City' }
+        '400':
+          description: Entrada malformada (parâmetros ausentes ou tipo inválido)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+        '422':
+          description: Regra de negócio violada (ex.: q < 2 caracteres)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+        '502':
+          description: Falha do provedor externo (Open-Meteo)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+  /api/v1/weather:
+    get:
+      summary: Snapshot de clima atual + previsão de 7 dias
+      description: |
+        Recebe coordenadas geográficas e devolve o clima atual e a previsão diária
+        (7 dias, dia atual incluso) com descrição em pt-BR e ícones canônicos.
+      parameters:
+        - in: query
+          name: lat
+          required: true
+          schema:
+            type: number
+            minimum: -90
+            maximum: 90
+        - in: query
+          name: lon
+          required: true
+          schema:
+            type: number
+            minimum: -180
+            maximum: 180
+        - in: query
+          name: city
+          required: false
+          schema:
+            type: string
+            maxLength: 120
+          description: Rótulo opcional de cidade enviado pelo frontend (ex.: derivado da geolocalização).
+      responses:
+        '200':
+          description: Snapshot completo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WeatherSnapshot' }
+        '400':
+          description: Coordenadas malformadas ou fora do range
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+        '404':
+          description: Coordenadas não correspondem a uma cidade reconhecível
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+        '502':
+          description: Falha do provedor externo (Open-Meteo)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorPayload' }
+components:
+  schemas:
+    City:
+      type: object
+      required: [id, name, country, latitude, longitude, timezone]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        region: { type: string, nullable: true }
+        country: { type: string }
+        countryCode: { type: string, nullable: true }
+        latitude: { type: number }
+        longitude: { type: number }
+        timezone: { type: string }
+    WeatherIcon:
+      type: string
+      enum:
+        - clear
+        - partly-cloudy
+        - cloudy
+        - fog
+        - drizzle
+        - rain
+        - rain-heavy
+        - snow
+        - thunderstorm
+        - unknown
+    CurrentWeather:
+      type: object
+      required:
+        [observedAt, temperatureC, feelsLikeC, weatherCode, description, icon, windSpeedKmh, humidityPercent]
+      properties:
+        observedAt: { type: string, format: date-time }
+        temperatureC: { type: number }
+        feelsLikeC: { type: number }
+        weatherCode: { type: integer }
+        description: { type: string }
+        icon: { $ref: '#/components/schemas/WeatherIcon' }
+        windSpeedKmh: { type: number }
+        humidityPercent: { type: number }
+    ForecastDay:
+      type: object
+      required: [date, minTemperatureC, maxTemperatureC, weatherCode, description, icon]
+      properties:
+        date: { type: string, format: date }
+        minTemperatureC: { type: number }
+        maxTemperatureC: { type: number }
+        weatherCode: { type: integer }
+        description: { type: string }
+        icon: { $ref: '#/components/schemas/WeatherIcon' }
+    Attribution:
+      type: object
+      required: [provider, url]
+      properties:
+        provider:
+          type: string
+          enum: [Open-Meteo]
+        url:
+          type: string
+          format: uri
+    WeatherSnapshot:
+      type: object
+      required: [city, current, daily, attribution]
+      properties:
+        city: { $ref: '#/components/schemas/City' }
+        current: { $ref: '#/components/schemas/CurrentWeather' }
+        daily:
+          type: array
+          minItems: 7
+          maxItems: 7
+          items: { $ref: '#/components/schemas/ForecastDay' }
+        attribution: { $ref: '#/components/schemas/Attribution' }
+    ErrorPayload:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          enum: [invalid_input, not_found, provider_unavailable, internal_error]
+        message: { type: string }
+        details:
+          nullable: true

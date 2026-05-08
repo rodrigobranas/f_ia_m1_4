@@ -26,20 +26,20 @@ Entregar a camada HTTP do backend que atua como BFF da Open-Meteo, expondo os en
 
 ## Subtarefas
 
-- [ ] 1.1 Adicionar dependências `zod` (runtime) e `vitest` (dev) em `backend/package.json` e ajustar scripts de teste.
-- [ ] 1.2 Criar `backend/src/types/weather.ts` com `City`, `CurrentWeather`, `ForecastDay`, `WeatherSnapshot`, `WeatherIcon` e tipos auxiliares (`RawGeocodingResult`, `RawForecastResult`).
-- [ ] 1.3 Criar `backend/src/schemas/weather.schema.ts` com `citySearchQuerySchema` e `weatherQuerySchema`; tipos públicos derivados via `z.infer`.
-- [ ] 1.4 Criar `backend/src/lib/weatherCodeMap.ts` cobrindo todos os buckets WMO (claro, parcialmente nublado, nublado, neblina, chuvisco/chuva fraca/moderada/forte, neve, trovoada) com fallback "Condição desconhecida".
-- [ ] 1.5 Criar `backend/src/lib/httpError.ts` com `ProviderError`, `ValidationError` e utilitário para mapear erros internos em status HTTP canônicos.
-- [ ] 1.6 Criar `backend/src/data/clients/openMeteoGeocodingClient.ts` (`fetch` para `https://geocoding-api.open-meteo.com/v1/search`, query `name=&count=&language=pt&format=json`, timeout, mapeamento de erros para `ProviderError`).
-- [ ] 1.7 Criar `backend/src/data/clients/openMeteoForecastClient.ts` (`fetch` para `https://api.open-meteo.com/v1/forecast` montando `current=`, `daily=`, `forecast_days=7`, `timezone=auto`, `windspeed_unit=kmh`, `temperature_unit=celsius`).
-- [ ] 1.8 Criar `backend/src/services/cities.service.ts` (regra de mínimo 2 caracteres → `ValidationError`, normalização de resultados, propagação de `ProviderError`).
-- [ ] 1.9 Criar `backend/src/services/weather.service.ts` (compõe `WeatherSnapshot` a partir de `RawForecastResult`, aplica `mapWeatherCode`, monta `attribution`, aceita `cityLabel?` opcional).
-- [ ] 1.10 Criar `backend/src/controllers/cities.controller.ts` e `backend/src/controllers/weather.controller.ts` (validação Zod → service → resposta JSON; status 200/400/422/404/502).
-- [ ] 1.11 Criar `backend/src/middleware/errorHandler.ts` substituindo o handler genérico (logs estruturados `{ level, msg, route, durationMs, providerStatus, errorCode }`, sanitização de `lat/lon` na querystring antes de logar, suporte/eco de `X-Request-Id` com fallback `crypto.randomUUID`).
-- [ ] 1.12 Criar `backend/src/routes/index.ts` agregando rotas `/api/v1` e registrar em `backend/src/index.ts` junto com `cors`, `express.json` e o `errorHandler`.
-- [ ] 1.13 Atualizar `backend/openapi.yaml` documentando os dois endpoints (parâmetros, responses 200/400/422/404/502, schema do erro padrão e `WeatherSnapshot`).
-- [ ] 1.14 Implementar testes unitários e de integração HTTP (ver "Testes da tarefa").
+- [x] 1.1 Adicionar dependências `zod` (runtime) e `vitest` (dev) em `backend/package.json` e ajustar scripts de teste.
+- [x] 1.2 Criar `backend/src/types/weather.ts` com `City`, `CurrentWeather`, `ForecastDay`, `WeatherSnapshot`, `WeatherIcon` e tipos auxiliares (`RawGeocodingResult`, `RawForecastResult`).
+- [x] 1.3 Criar `backend/src/schemas/weather.schema.ts` com `citySearchQuerySchema` e `weatherQuerySchema`; tipos públicos derivados via `z.infer`.
+- [x] 1.4 Criar `backend/src/lib/weatherCodeMap.ts` cobrindo todos os buckets WMO (claro, parcialmente nublado, nublado, neblina, chuvisco/chuva fraca/moderada/forte, neve, trovoada) com fallback "Condição desconhecida".
+- [x] 1.5 Criar `backend/src/lib/httpError.ts` com `ProviderError`, `ValidationError` e utilitário para mapear erros internos em status HTTP canônicos.
+- [x] 1.6 Criar `backend/src/data/clients/openMeteoGeocodingClient.ts` (`fetch` para `https://geocoding-api.open-meteo.com/v1/search`, query `name=&count=&language=pt&format=json`, timeout, mapeamento de erros para `ProviderError`).
+- [x] 1.7 Criar `backend/src/data/clients/openMeteoForecastClient.ts` (`fetch` para `https://api.open-meteo.com/v1/forecast` montando `current=`, `daily=`, `forecast_days=7`, `timezone=auto`, `windspeed_unit=kmh`, `temperature_unit=celsius`).
+- [x] 1.8 Criar `backend/src/services/cities.service.ts` (regra de mínimo 2 caracteres → `ValidationError`, normalização de resultados, propagação de `ProviderError`).
+- [x] 1.9 Criar `backend/src/services/weather.service.ts` (compõe `WeatherSnapshot` a partir de `RawForecastResult`, aplica `mapWeatherCode`, monta `attribution`, aceita `cityLabel?` opcional).
+- [x] 1.10 Criar `backend/src/controllers/cities.controller.ts` e `backend/src/controllers/weather.controller.ts` (validação Zod → service → resposta JSON; status 200/400/422/404/502).
+- [x] 1.11 Criar `backend/src/middleware/errorHandler.ts` substituindo o handler genérico (logs estruturados `{ level, msg, route, durationMs, providerStatus, errorCode }`, sanitização de `lat/lon` na querystring antes de logar, suporte/eco de `X-Request-Id` com fallback `crypto.randomUUID`).
+- [x] 1.12 Criar `backend/src/routes/index.ts` agregando rotas `/api/v1` e registrar em `backend/src/index.ts` junto com `cors`, `express.json` e o `errorHandler`.
+- [x] 1.13 Atualizar `backend/openapi.yaml` documentando os dois endpoints (parâmetros, responses 200/400/422/404/502, schema do erro padrão e `WeatherSnapshot`).
+- [x] 1.14 Implementar testes unitários e de integração HTTP (ver "Testes da tarefa").
 
 ## Detalhes de implementação
 
@@ -66,7 +66,7 @@ Ver `tasks/prd-painel-clima/techspec.md` — seções:
 
 ## Testes da tarefa
 
-- [ ] **Testes unitários**
+- [x] **Testes unitários**
   - `backend/tests/unit/schemas/weather.schema.test.ts` — limites de `q`, `limit`, `lat`, `lon`, `city`.
   - `backend/tests/unit/lib/weatherCodeMap.test.ts` — todos os buckets WMO + fallback.
   - `backend/tests/unit/lib/httpError.test.ts` — mapeamento `ProviderError`/`ValidationError` → status canônicos.
@@ -75,10 +75,10 @@ Ver `tasks/prd-painel-clima/techspec.md` — seções:
   - `backend/tests/unit/services/cities.service.test.ts` — busca válida, query `<2` chars → `ValidationError`, propagação de `ProviderError`.
   - `backend/tests/unit/services/weather.service.test.ts` — montagem de `WeatherSnapshot`, mapeamento WMO, opcionais ausentes, atribuição.
 
-- [ ] **Testes de integração**
+- [x] **Testes de integração**
   - `backend/tests/integration/weather.routes.test.ts` instancia `app` Express via `app.listen(0)`, faz `fetch` real contra a porta efêmera, com `vi.stubGlobal('fetch', vi.fn())` para a Open-Meteo. Cenários: 200/`cities/search`, 400/`cities/search` (q ausente), 422/`cities/search` (q < 2), 200/`weather`, 400/`weather` (lat/lon inválidos), 502/`weather` (provider 500 ou `AbortError`).
 
-- [ ] **Testes E2E** — não aplicável a esta tarefa (cobertos na 3.0).
+- [x] **Testes E2E** — não aplicável a esta tarefa (cobertos na 3.0).
 
 ## Arquivos relevantes
 

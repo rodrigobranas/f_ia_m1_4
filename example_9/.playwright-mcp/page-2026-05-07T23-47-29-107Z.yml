@@ -1,0 +1,94 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]: Buscar cidade
+        - generic [ref=e18]:
+          - generic [ref=e20]:
+            - img
+            - combobox "Buscar cidade" [active] [ref=e21]: Rio, Wisconsin, EUA
+          - button "Localizando…" [disabled] [ref=e242]:
+            - img [ref=e24]
+            - text: Localizando…
+      - paragraph [ref=e57]: Mostrando clima de Rio, Wisconsin, EUA.
+    - generic [ref=e160]:
+      - article "Clima atual em Rio de Janeiro, Rio de Janeiro, Brasil" [ref=e161]:
+        - generic [ref=e162]:
+          - paragraph [ref=e163]: Agora
+          - heading "Rio de Janeiro" [level=2] [ref=e164]
+          - paragraph [ref=e165]: Rio de Janeiro, Brasil
+        - generic [ref=e166]:
+          - generic [ref=e167]:
+            - img "Céu limpo" [ref=e168]
+            - generic [ref=e174]:
+              - paragraph [ref=e175]: 13°C
+              - paragraph [ref=e176]: Sensação térmica de 8°C
+          - generic [ref=e177]:
+            - paragraph [ref=e178]: Céu limpo
+            - paragraph [ref=e179]:
+              - text: Atualizado em
+              - time [ref=e180]: 07 de mai., 18:45
+        - generic [ref=e181]:
+          - generic [ref=e182]:
+            - img [ref=e183]
+            - generic [ref=e187]:
+              - term [ref=e188]: Vento
+              - definition [ref=e189]: 19 km/h
+          - generic [ref=e190]:
+            - img [ref=e191]
+            - generic [ref=e194]:
+              - term [ref=e195]: Umidade
+              - definition [ref=e196]: 30%
+      - region "Previsão para os próximos dias" [ref=e197]:
+        - heading "Próximos dias" [level=3] [ref=e198]
+        - list [ref=e199]:
+          - listitem [ref=e200]:
+            - time [ref=e201]: qui., 07 de mai.
+            - img "Nublado" [ref=e202]
+            - paragraph [ref=e204]: Nublado
+            - paragraph [ref=e205]: 14°C/0°C
+          - listitem [ref=e206]:
+            - time [ref=e207]: sex., 08 de mai.
+            - img "Nublado" [ref=e208]
+            - paragraph [ref=e210]: Nublado
+            - paragraph [ref=e211]: 19°C/3°C
+          - listitem [ref=e212]:
+            - time [ref=e213]: sáb., 09 de mai.
+            - img "Chuvisco fraco" [ref=e214]
+            - paragraph [ref=e216]: Chuvisco fraco
+            - paragraph [ref=e217]: 19°C/7°C
+          - listitem [ref=e218]:
+            - time [ref=e219]: dom., 10 de mai.
+            - img "Nublado" [ref=e220]
+            - paragraph [ref=e222]: Nublado
+            - paragraph [ref=e223]: 14°C/3°C
+          - listitem [ref=e224]:
+            - time [ref=e225]: seg., 11 de mai.
+            - img "Nublado" [ref=e226]
+            - paragraph [ref=e228]: Nublado
+            - paragraph [ref=e229]: 15°C/1°C
+          - listitem [ref=e230]:
+            - time [ref=e231]: ter., 12 de mai.
+            - img "Chuva moderada" [ref=e232]
+            - paragraph [ref=e234]: Chuva moderada
+            - paragraph [ref=e235]: 19°C/5°C
+          - listitem [ref=e236]:
+            - time [ref=e237]: qua., 13 de mai.
+            - img "Nublado" [ref=e238]
+            - paragraph [ref=e240]: Nublado
+            - paragraph [ref=e241]: 15°C/5°C
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.

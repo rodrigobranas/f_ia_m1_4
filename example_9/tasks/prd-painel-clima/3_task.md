@@ -24,12 +24,12 @@ Cobrir os fluxos críticos do PRD ponta a ponta com Playwright, executando backe
 
 ## Subtarefas
 
-- [ ] 3.1 Adicionar `@playwright/test` como dev dependency na raiz (ou em `e2e/package.json` se preferido); rodar `npx playwright install` no setup.
-- [ ] 3.2 Criar `playwright.config.ts` (raiz ou `e2e/`) com `webServer` subindo backend (`npm run dev` em `backend/`) e frontend (`npm run dev` em `frontend/`) em paralelo, `baseURL` apontando para o frontend, `reuseExistingServer` em local.
-- [ ] 3.3 Criar fixtures determinísticas em `e2e/fixtures/`: `geocoding-sao-paulo.json`, `geocoding-empty.json`, `forecast-sao-paulo.json`, `forecast-error.json`.
-- [ ] 3.4 Criar utilitário `e2e/support/mock-open-meteo.ts` com helpers `mockGeocoding(page, fixture)` e `mockForecast(page, fixture | { status })` usando `page.route('**/geocoding-api.open-meteo.com/**', ...)` e `**/api.open-meteo.com/**`.
-- [ ] 3.5 Criar `e2e/weather.spec.ts` implementando os 5 cenários listados em "Critérios de sucesso".
-- [ ] 3.6 Adicionar script `test:e2e` no `package.json` apropriado e documentar no README/CLAUDE.md como rodar localmente.
+- [x] 3.1 Adicionar `@playwright/test` como dev dependency na raiz (ou em `e2e/package.json` se preferido); rodar `npx playwright install` no setup.
+- [x] 3.2 Criar `playwright.config.ts` (raiz ou `e2e/`) com `webServer` subindo backend (`npm run dev` em `backend/`) e frontend (`npm run dev` em `frontend/`) em paralelo, `baseURL` apontando para o frontend, `reuseExistingServer` em local.
+- [x] 3.3 Criar fixtures determinísticas em `e2e/fixtures/`: `geocoding-sao-paulo.json`, `geocoding-empty.json`, `forecast-sao-paulo.json`, `forecast-error.json`.
+- [x] 3.4 Criar utilitário `e2e/support/mock-open-meteo.ts` com helpers `mockGeocoding(page, fixture)` e `mockForecast(page, fixture | { status })` interceptando os endpoints do BFF (`/api/v1/cities/search` e `/api/v1/weather`) — `page.route` só vê tráfego do browser, então as URLs upstream da Open-Meteo (chamadas server-side pelo Express) não podem ser interceptadas dali; o helper `blockOpenMeteoUpstream` é exportado como defesa em profundidade.
+- [x] 3.5 Criar `e2e/weather.spec.ts` implementando os 5 cenários listados em "Critérios de sucesso".
+- [x] 3.6 Adicionar script `test:e2e` no `package.json` apropriado e documentar no README/CLAUDE.md como rodar localmente.
 
 ## Detalhes de implementação
 
@@ -57,9 +57,9 @@ Adicionalmente:
 
 ## Testes da tarefa
 
-- [ ] **Testes unitários** — não aplicável (esta tarefa entrega exclusivamente E2E).
-- [ ] **Testes de integração** — não aplicável (cobertos nas tarefas 1.0 e 2.0).
-- [ ] **Testes E2E**
+- [x] **Testes unitários** — não aplicável (esta tarefa entrega exclusivamente E2E).
+- [x] **Testes de integração** — não aplicável (cobertos nas tarefas 1.0 e 2.0).
+- [x] **Testes E2E**
   - `e2e/weather.spec.ts > search → select → weather` (cenário 1).
   - `e2e/weather.spec.ts > geolocation granted → weather` (cenário 2).
   - `e2e/weather.spec.ts > geolocation denied → fallback to search` (cenário 3).

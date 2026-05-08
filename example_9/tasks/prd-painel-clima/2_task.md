@@ -28,20 +28,20 @@ Entregar a feature React do Painel de Clima em `frontend/src/features/weather/` 
 
 ## Subtarefas
 
-- [ ] 2.1 Adicionar dependências dev no `frontend/package.json`: `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`. Configurar `vitest.config.ts` (ambiente `jsdom`, setup com `@testing-library/jest-dom`).
-- [ ] 2.2 Criar `frontend/src/features/weather/types.ts` alinhado ao contrato do backend (`City`, `CurrentWeather`, `ForecastDay`, `WeatherSnapshot`, `WeatherIcon`).
-- [ ] 2.3 Criar `frontend/src/features/weather/api/weather-client.ts` com `searchCities(q, limit)` e `getWeather({ lat, lon, cityLabel? })` usando `VITE_API_URL` e `fetch` tipado.
-- [ ] 2.4 Criar `frontend/src/features/weather/hooks/use-city-search.ts` (debounce ≥300 ms, `AbortController` para abortar requisições obsoletas, expõe `{ items, status, error }`).
-- [ ] 2.5 Criar `frontend/src/features/weather/hooks/use-weather.ts` (recebe `{ lat, lon, cityLabel }`, dispara busca, expõe `{ data, status, error, refetch }`).
-- [ ] 2.6 Criar `frontend/src/features/weather/hooks/use-geolocation.ts` encapsulando `navigator.geolocation.getCurrentPosition` (somente sob ação explícita; mapeia `PERMISSION_DENIED`/`POSITION_UNAVAILABLE`/`TIMEOUT` em estado de erro tipado).
-- [ ] 2.7 Criar `frontend/src/features/weather/components/search-box.tsx` (input acessível + lista de resultados com `role="combobox"`/`role="listbox"`, navegação por teclado, `onSelect(city)`).
-- [ ] 2.8 Criar `frontend/src/features/weather/components/current-weather-card.tsx` (cidade, temperatura, sensação, condição+ícone, vento km/h, umidade %, timestamp local).
-- [ ] 2.9 Criar `frontend/src/features/weather/components/forecast-list.tsx` (7 dias com data, mín/máx, ícone/condição).
-- [ ] 2.10 Criar `frontend/src/features/weather/components/weather-state-boundary.tsx` (`aria-live="polite"`, renderiza loading/empty/error com botão "tentar novamente").
-- [ ] 2.11 Criar `frontend/src/features/weather/index.ts` (barrel seletivo expondo página e tipos públicos).
-- [ ] 2.12 Criar `frontend/src/pages/weather-page.tsx` compondo `SearchBox`, `CurrentWeatherCard`, `ForecastList`, `WeatherStateBoundary` com estado `selectedCity`; inclui atribuição visível "Dados meteorológicos por Open-Meteo" linkada a `https://open-meteo.com`.
-- [ ] 2.13 Substituir conteúdo demo em `frontend/src/App.tsx` para renderizar `WeatherPage`; ajustar `index.css`/Tailwind se necessário para seguir `DESIGN.md`.
-- [ ] 2.14 Implementar testes unitários e de integração de UI (ver "Testes da tarefa").
+- [x] 2.1 Adicionar dependências dev no `frontend/package.json`: `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom`. Configurar `vitest.config.ts` (ambiente `jsdom`, setup com `@testing-library/jest-dom`).
+- [x] 2.2 Criar `frontend/src/features/weather/types.ts` alinhado ao contrato do backend (`City`, `CurrentWeather`, `ForecastDay`, `WeatherSnapshot`, `WeatherIcon`).
+- [x] 2.3 Criar `frontend/src/features/weather/api/weather-client.ts` com `searchCities(q, limit)` e `getWeather({ lat, lon, cityLabel? })` usando `VITE_API_URL` e `fetch` tipado.
+- [x] 2.4 Criar `frontend/src/features/weather/hooks/use-city-search.ts` (debounce ≥300 ms, `AbortController` para abortar requisições obsoletas, expõe `{ items, status, error }`).
+- [x] 2.5 Criar `frontend/src/features/weather/hooks/use-weather.ts` (recebe `{ lat, lon, cityLabel }`, dispara busca, expõe `{ data, status, error, refetch }`).
+- [x] 2.6 Criar `frontend/src/features/weather/hooks/use-geolocation.ts` encapsulando `navigator.geolocation.getCurrentPosition` (somente sob ação explícita; mapeia `PERMISSION_DENIED`/`POSITION_UNAVAILABLE`/`TIMEOUT` em estado de erro tipado).
+- [x] 2.7 Criar `frontend/src/features/weather/components/search-box.tsx` (input acessível + lista de resultados com `role="combobox"`/`role="listbox"`, navegação por teclado, `onSelect(city)`).
+- [x] 2.8 Criar `frontend/src/features/weather/components/current-weather-card.tsx` (cidade, temperatura, sensação, condição+ícone, vento km/h, umidade %, timestamp local).
+- [x] 2.9 Criar `frontend/src/features/weather/components/forecast-list.tsx` (7 dias com data, mín/máx, ícone/condição).
+- [x] 2.10 Criar `frontend/src/features/weather/components/weather-state-boundary.tsx` (`aria-live="polite"`, renderiza loading/empty/error com botão "tentar novamente").
+- [x] 2.11 Criar `frontend/src/features/weather/index.ts` (barrel seletivo expondo página e tipos públicos).
+- [x] 2.12 Criar `frontend/src/pages/weather-page.tsx` compondo `SearchBox`, `CurrentWeatherCard`, `ForecastList`, `WeatherStateBoundary` com estado `selectedCity`; inclui atribuição visível "Dados meteorológicos por Open-Meteo" linkada a `https://open-meteo.com`.
+- [x] 2.13 Substituir conteúdo demo em `frontend/src/App.tsx` para renderizar `WeatherPage`; ajustar `index.css`/Tailwind se necessário para seguir `DESIGN.md`.
+- [x] 2.14 Implementar testes unitários e de integração de UI (ver "Testes da tarefa").
 
 ## Detalhes de implementação
 
@@ -68,7 +68,7 @@ Ver `tasks/prd-painel-clima/techspec.md` — seções:
 
 ## Testes da tarefa
 
-- [ ] **Testes unitários**
+- [x] **Testes unitários**
   - `frontend/src/features/weather/hooks/use-city-search.test.ts` — debounce com `vi.useFakeTimers`, abort de requests obsoletos, `<2` chars não dispara, propagação de erro.
   - `frontend/src/features/weather/hooks/use-weather.test.ts` — estados loading/success/error, `refetch` reabre fetch, abort em unmount.
   - `frontend/src/features/weather/hooks/use-geolocation.test.ts` — sucesso, `PERMISSION_DENIED`, `POSITION_UNAVAILABLE`, `TIMEOUT` (mockando `navigator.geolocation`).
@@ -78,10 +78,10 @@ Ver `tasks/prd-painel-clima/techspec.md` — seções:
   - `frontend/src/features/weather/components/forecast-list.test.tsx` — renderiza 7 itens com data, mín/máx, ícone/condição (RF-15/RF-16).
   - `frontend/src/features/weather/components/weather-state-boundary.test.tsx` — estados loading/empty/error e botão "tentar novamente"; `aria-live="polite"` presente.
 
-- [ ] **Testes de integração**
+- [x] **Testes de integração**
   - `frontend/src/pages/weather-page.test.tsx` com `@testing-library/react` mockando `weather-client`: estado vazio inicial; fluxo digitar → selecionar → ver clima; fluxo "usar minha localização" → ver clima; provider indisponível → mensagem + "tentar novamente" reexecuta a busca; cidade não encontrada → mensagem clara.
 
-- [ ] **Testes E2E** — não aplicável a esta tarefa (cobertos na 3.0).
+- [x] **Testes E2E** — não aplicável a esta tarefa (cobertos na 3.0).
 
 ## Arquivos relevantes
 

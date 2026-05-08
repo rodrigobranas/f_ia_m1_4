@@ -1,0 +1,92 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e8]: Painel de Clima
+      - link "Dados por Open-Meteo" [ref=e9] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - paragraph [ref=e12]: Como está o tempo?
+      - heading "Confira o clima de qualquer cidade." [level=1] [ref=e13]
+      - paragraph [ref=e14]: Busque uma cidade pelo nome ou use sua localização para ver as condições atuais e a previsão dos próximos 7 dias.
+    - generic [ref=e16]:
+      - generic [ref=e17]: Buscar cidade
+      - generic [ref=e18]:
+        - generic [ref=e20]:
+          - img
+          - combobox "Buscar cidade" [ref=e21]
+        - button "Usar minha localização" [active] [ref=e23] [cursor=pointer]:
+          - img [ref=e24]
+          - text: Usar minha localização
+    - generic [ref=e41]:
+      - article "Clima atual em Localização selecionada" [ref=e42]:
+        - generic [ref=e43]:
+          - paragraph [ref=e44]: Agora
+          - heading "Localização selecionada" [level=2] [ref=e45]
+          - paragraph
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - img "Predominantemente limpo" [ref=e48]
+            - generic [ref=e54]:
+              - paragraph [ref=e55]: 26°C
+              - paragraph [ref=e56]: Sensação térmica de 29°C
+          - generic [ref=e57]:
+            - paragraph [ref=e58]: Predominantemente limpo
+            - paragraph [ref=e59]:
+              - text: Atualizado em
+              - time [ref=e60]: 07 de mai., 20:45
+        - generic [ref=e61]:
+          - generic [ref=e62]:
+            - img [ref=e63]
+            - generic [ref=e67]:
+              - term [ref=e68]: Vento
+              - definition [ref=e69]: 8 km/h
+          - generic [ref=e70]:
+            - img [ref=e71]
+            - generic [ref=e74]:
+              - term [ref=e75]: Umidade
+              - definition [ref=e76]: 72%
+      - region "Previsão para os próximos dias" [ref=e77]:
+        - heading "Próximos dias" [level=3] [ref=e78]
+        - list [ref=e79]:
+          - listitem [ref=e80]:
+            - time [ref=e81]: qui., 07 de mai.
+            - img "Trovoada" [ref=e82]
+            - paragraph [ref=e85]: Trovoada
+            - paragraph [ref=e86]: 29°C/22°C
+          - listitem [ref=e87]:
+            - time [ref=e88]: sex., 08 de mai.
+            - img "Nublado" [ref=e89]
+            - paragraph [ref=e91]: Nublado
+            - paragraph [ref=e92]: 32°C/23°C
+          - listitem [ref=e93]:
+            - time [ref=e94]: sáb., 09 de mai.
+            - img "Nublado" [ref=e95]
+            - paragraph [ref=e97]: Nublado
+            - paragraph [ref=e98]: 33°C/23°C
+          - listitem [ref=e99]:
+            - time [ref=e100]: dom., 10 de mai.
+            - img "Chuvisco intenso" [ref=e101]
+            - paragraph [ref=e103]: Chuvisco intenso
+            - paragraph [ref=e104]: 27°C/21°C
+          - listitem [ref=e105]:
+            - time [ref=e106]: seg., 11 de mai.
+            - img "Chuva fraca" [ref=e107]
+            - paragraph [ref=e109]: Chuva fraca
+            - paragraph [ref=e110]: 22°C/20°C
+          - listitem [ref=e111]:
+            - time [ref=e112]: ter., 12 de mai.
+            - img "Nublado" [ref=e113]
+            - paragraph [ref=e115]: Nublado
+            - paragraph [ref=e116]: 23°C/19°C
+          - listitem [ref=e117]:
+            - time [ref=e118]: qua., 13 de mai.
+            - img "Nublado" [ref=e119]
+            - paragraph [ref=e121]: Nublado
+            - paragraph [ref=e122]: 25°C/18°C
+  - contentinfo [ref=e38]:
+    - generic [ref=e39]:
+      - text: Dados meteorológicos por
+      - link "Open-Meteo" [ref=e40] [cursor=pointer]:
+        - /url: https://open-meteo.com/
+      - text: . Distribuído sob a licença CC BY 4.0.
